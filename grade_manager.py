@@ -5,6 +5,18 @@ def add_student(students, name):
     students[name] = []
     print(f"Added student {name}.")
     
+def add_grade(students, name, grade):
+    if name not in students:
+        print(f"Error: student {name} does not exist.")
+        return
+
+    if not (0 <= grade <= 100):
+        print("Error: grade must be between 0 and 100.")
+        return
+
+    students[name].append(grade)
+    print(f"Added grade {grade} for {name}.")
+    
 def main():
     students = {}
     
@@ -23,8 +35,18 @@ def main():
         if choice == "1":
             name = input("Enter name: ").strip()
             add_student(students, name)
+            
+        elif choice == "2":
+            name = input("Enter name: ").strip()
+            grade_text = input("Enter grade (0-100): ").strip()
+            try:
+                grade = int(grade_text)
+            except ValueError:
+                print("Error: grade must be a number.")
+                continue
+            add_grade(students, name, grade)
         
-        if choice == "7":
+        elif choice == "7":
             print("Goodbye!")
             break
         else:
