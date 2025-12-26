@@ -1,5 +1,13 @@
-
+def add_student(students, name):
+    if name in students:
+        print(f"Student {name} already exists.")
+        return
+    students[name] = []
+    print(f"Added student {name}.")
+    
 def main():
+    students = {}
+    
     while True:
         print("\nWelcome to Grade Manager!")
         print("1. Add student")
@@ -11,6 +19,10 @@ def main():
         print("7. Exit")
         
         choice = input("Choose an option: ").strip()
+        
+        if choice == "1":
+            name = input("Enter name: ").strip()
+            add_student(students, name)
         
         if choice == "7":
             print("Goodbye!")
